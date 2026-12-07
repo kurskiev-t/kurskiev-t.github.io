@@ -10,6 +10,16 @@ Middle+ backend developer with **9+ years** in IT and **5+ years** of commercial
 
 Graduate of **Bauman Moscow State Technical University** (IU3). English — C1.
 
+### What I'm doing now
+
+Since June 2025 — independent development: my own products and targeted maintenance. I brought the
+Android PDF reader **SonaLibris** to a working release: Kotlin, PDFium, offline neural voices and
+99 unit tests. I maintain the **User Secrets Manager** extension for Visual Studio (200+ downloads)
+and a Telegram bot for a computer club that runs unattended around the clock.
+
+At the same time I am open to full-time and contract work: .NET backend, API integrations,
+automation and Telegram bots. I take tasks that need a production result, not a demo.
+
 ---
 
 ## Skills
@@ -28,7 +38,8 @@ Graduate of **Bauman Moscow State Technical University** (IU3). English — C1.
 ### .NET Developer — independent work
 *June 2025 — present*
 
-Independent C# / .NET products and targeted maintenance. Main projects — User Secrets Manager and BuzzMini — are in [Projects](#projects).
+Independent C# / .NET products and targeted maintenance. Main projects — User Secrets Manager,
+BuzzMini, SonaLibris and a Telegram bot for a computer club — are in [Projects](#projects).
 
 ---
 
@@ -142,6 +153,22 @@ Visual Studio extension: switch user secrets sections (LOCAL / DEV / PROD) acros
 
 ### [BuzzMini](https://github.com/kurskiev-t/BuzzMini)  
 Local offline push-to-talk dictation on faster-whisper (Windows, NVIDIA CUDA, PyQt6). Audio never leaves the machine.
+
+### [SonaLibris](https://kurskiev-t.github.io/sonalibris/)  
+Android PDF reader: only the book page on screen, swipe paging, pinch zoom and offline neural
+text-to-speech.
+
+- Kotlin, PdfRenderer (PDFium), PDFBox, sherpa-onnx, ONNX Runtime; 99 unit tests
+- Offline Supertonic 3 and Silero v5 voices, stress and homographs on device
+- Background reading, media notification, lock screen; tested on Xiaomi 12T (Android 15)
+- Free APK: [kurskiev-t.github.io/sonalibris](https://kurskiev-t.github.io/sonalibris/)
+
+### Telegram bot for a computer club  
+Shift and keyboard tracking, cleaning log, reports, SQLite with backups and Windows autostart.
+
+- Python, SQLite (WAL), daily backups, runs unattended around the clock
+- Built on the first day of an internship; used by the club administrator daily
+- Source code and club data are not public
 
 ---
 

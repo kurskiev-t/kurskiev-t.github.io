@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SonaLibris — читалка PDF для Android с офлайн-озвучкой</title>
+<meta name="description" content="SonaLibris — минималистичная читалка PDF для Android: только страница книги на экране, листание свайпом, пинч-зум и чтение вслух офлайн-нейроголосами. Бесплатно, без рекламы и аккаунтов.">
+<meta property="og:title" content="SonaLibris — читалка PDF для Android">
+<meta property="og:description" content="Только страница книги на экране. Чтение вслух офлайн-нейроголосами. Бесплатно, без рекламы и аккаунтов.">
+<meta property="og:image" content="https://kurskiev-t.github.io/sonalibris/assets/SonaLibris%20Banner.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/SonaLibris.png">
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-soft: #161a21;
+    --card: #1c212a;
+    --line: #2a303b;
+    --text: #e8e6e1;
+    --muted: #9aa3b2;
+    --accent: #c8a96a;
+    --accent-soft: rgba(200, 169, 106, 0.12);
+    --green: #8fbf7f;
+    --radius: 18px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px);
+    background: rgba(15, 17, 21, 0.82);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; font-size: 13px; color: var(--muted);
+    background: var(--bg-soft);
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.03; margin: 20px 0 16px; letter-spacing: -1.5px; }
+  h1 .accent { color: var(--accent); }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: #c3c8d1; margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 16px;
+    border: 1px solid transparent; transition: transform .12s ease, background .12s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #17140d; }
+  .btn-primary:hover { background: #d8ba7b; }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: var(--bg-soft); }
+  .btn-ghost:hover { background: var(--card); }
+  .small { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .hero-art {
+    position: relative; border-radius: 28px; overflow: hidden;
+    border: 1px solid var(--line); background: linear-gradient(160deg, #1b2029, #101319);
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  .hero-art img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; opacity: .92; }
+  .hero-art .caption {
+    position: absolute; left: 14px; bottom: 14px; right: 14px;
+    background: rgba(10,12,16,.72); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px; padding: 9px 12px; font-size: 12px; color: #cfd5de;
+    backdrop-filter: blur(8px);
+  }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .section-head { max-width: 760px; margin-bottom: 32px; }
+  .kicker { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: 1.6px; font-weight: 700; }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.5px; }
+  .section-head p { color: var(--muted); margin: 0; font-size: 17px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .ico { font-size: 24px; margin-bottom: 14px; }
+
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+  .shot { margin: 0; }
+  .shot img { border-radius: 16px; border: 1px solid var(--line); background: var(--bg-soft); width: 100%; }
+  .shot figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .list { margin: 0; padding: 0; list-style: none; }
+  .list li { position: relative; padding: 9px 0 9px 26px; border-bottom: 1px solid var(--line); color: #cdd2da; font-size: 15px; }
+  .list li:last-child { border-bottom: 0; }
+  .list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .list.warn li::before { content: "—"; color: var(--accent); }
+
+  .quote {
+    background: var(--accent-soft); border: 1px solid rgba(200,169,106,.28);
+    border-radius: var(--radius); padding: 22px 24px; color: #d8d3c7; font-size: 16px;
+  }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--accent); color: #17140d; font-weight: 800; margin-bottom: 12px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .support { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+  .support-card {
+    background: linear-gradient(160deg, #231f18, #171a20);
+    border: 1px solid rgba(200,169,106,.35); border-radius: 24px; padding: 28px;
+  }
+  .support-card h3 { margin: 0 0 10px; font-size: 22px; }
+  .support-card p { color: #c9c4b8; margin: 0 0 18px; }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  details:last-of-type { border-bottom: 0; }
+  summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 15px; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  .footer-grid { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 44px; }
+    .hero-art { max-width: 420px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .shots { grid-template-columns: 1fr 1fr; }
+    .split, .support { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../">
+      <img src="assets/SonaLibris.png" alt="">
+      <span>SonaLibris</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#screens">Скриншоты</a>
+      <a href="#install">Установка</a>
+      <a href="#support">Поддержать</a>
+      <a href="../">Портфолио</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="badge"><span class="dot"></span> Версия 0.1.0 · Android 11+ · APK</span>
+      <h1>Читалка, в которой<br>нет интерфейса.<br><span class="accent">Только книга.</span></h1>
+      <p class="lead">
+        SonaLibris открывает PDF на весь экран и убирает всё лишнее. Листание свайпом, пинч-зум,
+        оглавление, поиск и чтение вслух офлайн-нейроголосами — без рекламы, аккаунтов и подписок.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/kurskiev-t/sonalibris-download/releases/download/v0.1.0/SonaLibris-0.1.0.apk">Скачать APK</a>
+        <a class="btn btn-ghost" href="#install">Как установить</a>
+      </div>
+      <p class="small">Подписанный APK, около 134 МБ. Модели голосов скачиваются отдельно при первом включении.</p>
+    </div>
+    <div class="hero-art">
+      <img src="assets/reader.png" alt="Страница книги на весь экран в SonaLibris">
+      <div class="caption">Реальный скриншот: страница книги без панелей и статус-бара.</div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Что умеет</div>
+        <h2>Всё для чтения. Ничего для отвлечения.</h2>
+        <p>Приложение выросло из одной простой мысли: во время чтения на экране должна быть только книга.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="ico">📖</div>
+          <h3>Только страница</h3>
+          <p>Полноэкранный режим без статус-бара. Тап открывает панель на четыре секунды, второй тап прячет её.</p>
+        </div>
+        <div class="card">
+          <div class="ico">👆</div>
+          <h3>Жесты</h3>
+          <p>Вертикальное листание с инерцией, пинч-зум до 6×, перетаскивание увеличенной страницы, двойной тап 2,5×.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔊</div>
+          <h3>Чтение вслух</h3>
+          <p>Системный голос или офлайн-нейроголос. 15 голосов, скорость 0,8–2,5×, подсветка текущего предложения.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🌙</div>
+          <h3>Три вида страницы</h3>
+          <p>День, затемнение и ночь. Выбор запоминается для каждой книги вместе с позицией чтения.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔍</div>
+          <h3>Оглавление и поиск</h3>
+          <p>Закладки PDF с вложенностью. Поиск по всей книге с переходом на страницу и подсветкой найденного.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🎧</div>
+          <h3>Чтение в фоне</h3>
+          <p>Можно погасить экран или свернуть приложение. Управление — из медиауведомления и с экрана блокировки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Скриншоты</div>
+        <h2>Как это выглядит</h2>
+        <p>Снято на Xiaomi 12T, Android 15. Ничего не дорисовано.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <img src="assets/panel.png" alt="Панель управления читалки" loading="lazy">
+          <figcaption>Панель по тапу</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/toc.png" alt="Оглавление книги" loading="lazy">
+          <figcaption>Оглавление</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/highlight.png" alt="Выделение и меню чтения" loading="lazy">
+          <figcaption>Выделение и чтение</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/library.png" alt="Библиотека недавних книг" loading="lazy">
+          <figcaption>Библиотека</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Голос</div>
+        <h2>Читает по-русски и не уходит в облако</h2>
+        <p>Два нейродвижка работают прямо на телефоне. После скачивания модели интернет не нужен.</p>
+      </div>
+      <div class="split">
+        <div>
+          <ul class="list">
+            <li>Supertonic 3 — 10 голосов, естественная интонация, около 123 МБ.</li>
+            <li>Silero v5 — 5 голосов, второй тембр для сравнения, около 174 МБ.</li>
+            <li>Системный TTS остаётся запасным вариантом и не требует загрузок.</li>
+            <li>Модели скачиваются по требованию, ненужную можно удалить.</li>
+            <li>Синтез идёт на 1–3 фразы вперёд, поэтому речь звучит без провалов.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="list">
+            <li>Ударения расставляет портированный silero-stress — около 0,1 мс на слово.</li>
+            <li>«Ё» достраивается отдельно: половина ошибок чтения — из-за «е» вместо «ё».</li>
+            <li>Омографы вроде «за́мок/замо́к» различаются по контексту небольшой моделью.</li>
+            <li>Скорость 0,8–2,5×, пауза и продолжение, перемотка «⏮/⏭» по готовым фразам.</li>
+            <li>Чтение продолжается при свёрнутом приложении и на экране блокировки.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote" style="margin-top: 24px;">
+        Всё считается на устройстве. Ни текст книги, ни звук, ни история чтения никуда не отправляются.
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Честно</div>
+        <h2>Чего пока нет</h2>
+        <p>Это версия 0.1.0, а не продукт из магазина с отделом тестирования. Лучше сказать сразу.</p>
+      </div>
+      <div class="split">
+        <div>
+          <ul class="list warn">
+            <li>Нет закладок, заметок и синхронизации между устройствами.</li>
+            <li>Нет OCR: сканы без текстового слоя читать вслух не получится.</li>
+            <li>Только Android 11 и новее, только arm64.</li>
+            <li>APK ставится вручную, в Google Play приложения пока нет.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="list">
+            <li>Интерфейс намеренно минималистичный: некоторым он покажется суровым.</li>
+            <li>Не все книги одинаково хорошо разбираются на предложения.</li>
+            <li>На слабых телефонах нейроголос может стартовать дольше.</li>
+            <li>Если что-то сломалось — напишите модель телефона и название книги, это правда помогает.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Установка</div>
+        <h2>Три шага, без аккаунта</h2>
+        <p>APK подписан, ничего лишнего не запрашивает: ни контактов, ни SMS, ни местоположения.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Скачайте файл</h3>
+          <p>Нажмите «Скачать APK». Телефон может предупредить, что файл из интернета — это нормально для установки вручную.</p>
+        </div>
+        <div class="step">
+          <h3>Разрешите установку</h3>
+          <p>Если система спросит, разрешите установку из этого источника для браузера или файлового менеджера.</p>
+        </div>
+        <div class="step">
+          <h3>Откройте и читайте</h3>
+          <p>Нажмите на файл и установите. Затем откройте любой PDF. Модель голоса скачается при первом включении.</p>
+        </div>
+      </div>
+      <p class="small">
+        Не устанавливается? Проверьте, что телефон на Android 11+ и процессор arm64 (почти все современные).
+        Если пишет «приложение не установлено» — возможно, уже стоит версия с другим сертификатом:
+        удалите старую и поставьте заново.
+      </p>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap support">
+      <div>
+        <div class="kicker">Поддержка</div>
+        <h2>Бесплатно. Но можно отблагодарить.</h2>
+        <p style="color: var(--muted); max-width: 34em;">
+          В приложении нет рекламы, подписок и платных функций. Если читалка пригодилась, можно
+          добровольно поддержать разработку — это ничего не открывает и ничего не блокирует.
+        </p>
+        <ul class="list" style="max-width: 34em;">
+          <li>Цель — 16 ГБ оперативной памяти: две планки по 8 ГБ для локальных моделей и сборки.</li>
+          <li>Ориентир — 13–15 тысяч рублей. Если соберётся больше, остаток пойдёт на аккаунт Google Play.</li>
+          <li>Платить или нет — решаете только вы. Скачивание бесплатное в любом случае.</li>
+        </ul>
+      </div>
+      <div class="support-card">
+        <h3>Поддержать автора</h3>
+        <p>Разовый донат через CloudTips. Без регистрации и подписки.</p>
+        <a class="btn btn-primary" href="https://pay.cloudtips.ru/p/bf62728f" target="_blank" rel="noopener">Перейти на CloudTips</a>
+        <p class="small">Ссылка также есть в приложении на экране библиотеки.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Вопросы</div>
+        <h2>Коротко о главном</h2>
+      </div>
+      <details>
+        <summary>Почему приложение не в Google Play?</summary>
+        <p>Аккаунт разработчика стоит 25 долларов, а новым личным аккаунтам нужно пройти закрытое тестирование. Пока приложение выложено напрямую: так его можно попробовать сегодня, а не после бюрократии.</p>
+      </details>
+      <details>
+        <summary>Это правда бесплатно?</summary>
+        <p>Да. Нет рекламы, подписок, пробных периодов и платных голосов. Кнопка поддержки необязательная и ничего не разблокирует.</p>
+      </details>
+      <details>
+        <summary>Какие телефоны поддерживаются?</summary>
+        <p>Android 11 и новее, процессор arm64-v8a. Это почти все телефоны, выпущенные примерно с 2020 года. В APK также лежат библиотеки для эмулятора x86_64, поэтому файл весит около 134 МБ; на телефоне они просто не используются.</p>
+      </details>
+      <details>
+        <summary>Нужен ли интернет?</summary>
+        <p>Для чтения — нет. Интернет нужен только чтобы скачать модель голоса при первом включении нейроозвучки. Системный голос работает без загрузок.</p>
+      </details>
+      <details>
+        <summary>Куда уходят мои книги и данные?</summary>
+        <p>Никуда. Книги открываются локально, прогресс хранится в памяти приложения, аналитики и аккаунтов нет. Если приложение упадёт, оно предложит отправить отчёт по почте — только по вашему желанию.</p>
+      </details>
+      <details>
+        <summary>Будут ли закладки, заметки и OCR?</summary>
+        <p>В планах. Сначала — стабильность и качество голоса, потом закладки, заметки, OCR для сканов и синхронизация. Порядок зависит от отзывов.</p>
+      </details>
+      <details>
+        <summary>Нашёл баг. Куда писать?</summary>
+        <p>В Telegram <a href="https://t.me/timur_kurskiev">@timur_kurskiev</a> или на <a href="mailto:kurskievtr@gmail.com">kurskievtr@gmail.com</a>. Укажите модель телефона, версию Android и название книги — так баг можно воспроизвести.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <strong style="color: var(--text);">SonaLibris</strong> · читалка PDF для Android<br>
+      Сделал Тимур Курскиев. Kotlin, PDFium, sherpa-onnx, ONNX Runtime.
+    </div>
+    <div class="footer-links">
+      <a href="../">Портфолио</a>
+      <a href="https://t.me/timur_kurskiev">Telegram</a>
+      <a href="mailto:kurskievtr@gmail.com">Почта</a>
+      <a href="https://github.com/kurskiev-t">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
