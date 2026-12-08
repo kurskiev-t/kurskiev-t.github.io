@@ -9,6 +9,7 @@
 <meta property="og:description" content="Только страница книги на экране. Чтение вслух офлайн-нейроголосами. Бесплатно, без рекламы и аккаунтов.">
 <meta property="og:image" content="https://kurskiev-t.github.io/sonalibris/assets/SonaLibris%20Banner.png">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kurskiev-t.github.io/sonalibris/">
 <link rel="icon" href="assets/SonaLibris.png">
 <style>
   :root {
@@ -140,7 +141,7 @@
 
   details { border-bottom: 1px solid var(--line); padding: 16px 0; }
   details:last-of-type { border-bottom: 0; }
-  summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; color: var(--accent); font-weight: 400; }
   details[open] summary::after { content: "–"; }
@@ -157,7 +158,14 @@
     .shots { grid-template-columns: 1fr 1fr; }
     .split, .support { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
+    .nav { flex-wrap: wrap; row-gap: 8px; padding-bottom: 10px; }
+    .nav-links {
+      display: flex; width: 100%; gap: 16px;
+      overflow-x: auto; padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; }
   }
   @media (max-width: 560px) {
     .grid { grid-template-columns: 1fr; }
@@ -193,7 +201,7 @@
         оглавление, поиск и чтение вслух офлайн-нейроголосами — без рекламы, аккаунтов и подписок.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/kurskiev-t/sonalibris-download/releases/download/v0.1.0/SonaLibris-0.1.0.apk">Скачать APK</a>
+        <a class="btn btn-primary" href="https://github.com/kurskiev-t/sonalibris-download/releases/latest/download/SonaLibris.apk">Скачать APK</a>
         <a class="btn btn-ghost" href="#install">Как установить</a>
       </div>
       <p class="small">Подписанный APK, около 134 МБ. Модели голосов скачиваются отдельно при первом включении.</p>
