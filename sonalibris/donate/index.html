@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поддержать SonaLibris</title>
+<meta name="description" content="Поддержать разработку SonaLibris: перевод по СБП с карты любого банка или оплата картой. Донат ничего не открывает и ничего не блокирует.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/SonaLibris.png">
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-soft: #161a21;
+    --card: #1c212a;
+    --line: #2a303b;
+    --text: #e8e6e1;
+    --muted: #9aa3b2;
+    --accent: #c8a96a;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(760px, calc(100% - 32px)); margin: 0 auto; }
+
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .back { font-size: 14px; color: var(--muted); }
+  .back:hover { color: var(--text); text-decoration: none; }
+
+  main { padding: 44px 0 64px; }
+  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.6px; }
+  .lead { font-size: 17px; color: #c3c8d1; margin: 0; max-width: 34em; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 24px; margin-top: 22px;
+  }
+  .panel.primary {
+    background: linear-gradient(160deg, #231f18, #171a20);
+    border-color: rgba(200,169,106,.35);
+  }
+  .panel h2 { font-size: 20px; margin: 0 0 8px; }
+  .panel p { color: #c9c4b8; margin: 0 0 18px; }
+  .panel p:last-child { margin-bottom: 0; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 16px;
+    border: 1px solid transparent; transition: background .12s ease, transform .12s ease;
+    width: 100%;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #17140d; }
+  .btn-primary:hover { background: #d8ba7b; }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: var(--bg-soft); }
+  .btn-ghost:hover { background: var(--card); }
+
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  .qr { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: center; }
+  .qr img { width: 100%; background: #fff; border-radius: 12px; padding: 8px; }
+  .qr h3 { margin: 0 0 6px; font-size: 17px; }
+  .qr p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .goal { margin: 26px 0 0; padding-left: 22px; color: #cdd2da; font-size: 15px; }
+  .goal li { margin-bottom: 6px; }
+
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 560px) {
+    .qr { grid-template-columns: 1fr; }
+    .qr img { max-width: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../">
+      <img src="../assets/SonaLibris.png" alt="">
+      <span>SonaLibris</span>
+    </a>
+    <a class="back" href="../">На главную</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Поддержать SonaLibris</h1>
+  <p class="lead">
+    Читалка бесплатная. Донат ничего не открывает и ничего не блокирует.
+    Это просто добровольное спасибо за работу.
+  </p>
+
+  <div class="panel primary">
+    <h2>Перевод по СБП</h2>
+    <p>
+      С карты любого банка. Без ввода данных карты и без регистрации.
+      Комиссии нет в пределах бесплатного лимита СБП.
+    </p>
+    <a class="btn btn-primary" href="https://c2c.cbrpay.ru/BS1I0012AEA34TJB9PFO1S9VTIBN5UK5">Перевести по СБП</a>
+    <p class="note">
+      Сумма любая, например 100 ₽. Деньги приходят сразу.
+      Если браузер предупредит про сертификат, это официальный сайт СБП, можно нажать
+      «Перейти». В Яндекс Браузере и в приложении банка предупреждения нет.
+    </p>
+  </div>
+
+  <div class="panel qr">
+    <img src="../assets/donate-sbp-qr.png" alt="QR-код для перевода по СБП">
+    <div>
+      <h3>Открыли страницу на компьютере?</h3>
+      <p>
+        Наведите камеру телефона на QR-код, лучше сразу сканером в приложении банка.
+        Так предупреждения браузера не будет. Дальше выберите свой банк и подтвердите перевод.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Оплата картой</h2>
+    <p>
+      Если ваш банк ещё не поддерживает перевод по СБП-ссылке, можно заплатить картой
+      или через кошелёк ЮMoney. Там комиссия сервиса 1-3%.
+    </p>
+    <a class="btn btn-ghost" href="https://donate.stream/timur-kurskiev">Оплатить картой</a>
+  </div>
+
+  <ul class="goal">
+    <li>Цель: компьютер для сборки и локальных моделей.</li>
+    <li>Если соберётся больше, остаток пойдёт на аккаунт Google Play.</li>
+    <li>Платить или нет, решаете только вы. Скачивание бесплатное в любом случае.</li>
+  </ul>
+
+</main>
+
+<footer class="wrap">
+  Сделал Тимур Курскиев. Вопросы: <a href="https://t.me/timur_kurskiev">Telegram</a>.
+</footer>
+
+</body>
+</html>
